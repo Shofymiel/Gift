@@ -1,0 +1,174 @@
+body {
+    background-color: #ffe4e8; /* Rosa pastel de fondo */
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.galeria-contenedor {
+    display: flex;
+    align-items: center;
+    gap: 60px; /* Separación entre las fotos y el texto */
+    max-width: 800px;
+    width: 100%;
+    padding: 20px;
+}
+
+/* --- LADO IZQUIERDO: PILA DE FOTOS --- */
+.pila-imagenes {
+    position: relative;
+    width: 350px;
+    height: 350px;
+}
+
+.carta-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid white;
+    /* Sombras y transiciones suaves */
+    box-shadow: 0 4px 10px rgba(255, 77, 109, 0.2);
+    transition: all 0.4s ease-in-out;
+    
+    /* Estado inactivo (Las que están al fondo) */
+    transform: scale(0.9) rotate(var(--r));
+    z-index: 1;
+    opacity: 0.6;
+}
+
+/* Estado Activo (La que está al frente) */
+.carta-img.activa {
+    transform: scale(1) rotate(0deg);
+    z-index: 10;
+    opacity: 1;
+    box-shadow: 0 15px 30px rgba(255, 77, 109, 0.5);
+}
+
+/* --- LADO DERECHO: TEXTOS --- */
+.info-galeria {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.contador {
+    color: #ff8fa3;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.texto-item {
+    display: none; /* Escondemos todos los textos por defecto */
+}
+
+.texto-item.activa {
+    display: block; /* Solo mostramos el texto de la foto actual */
+    animation: aparecer 0.3s ease-in;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+h2 {
+    color: #ff6b81;
+    font-size: 3rem;
+    margin: 0;
+    text-shadow: 2px 2px 0px #ffd1d8;
+}
+
+em {
+    color: #ff8fa3;
+    font-size: 1.3rem;
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* --- BOTONES --- */
+.controles {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    background-color: #ffb6c1;
+    color: white;
+    border: 3px solid #ff4d6d;
+    border-radius: 50%; /* Botones redondos */
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #ff4d6d;
+    transition: all 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button:hover {
+    background-color: #ff9ead;
+}
+
+button:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #ff4d6d;
+}
+
+/* --- BOTÓN REGRESAR --- */
+.btn-regresar {
+    background-color: #ffb6c1;
+    color: white;
+    border: 3px solid #ff4d6d;
+    border-radius: 20px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #ff4d6d;
+    transition: all 0.1s;
+    margin-top: 20px;
+    width: fit-content; /* Para que no se estire a todo el ancho */
+}
+
+.btn-regresar:hover {
+    background-color: #ff9ead;
+}
+
+.btn-regresar:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #ff4d6d;
+}
+
+
+@media (max-width: 768px) {
+    .galeria-contenedor {
+        flex-direction: column; /* Apila todo en columna (arriba/abajo) en vez de fila */
+        gap: 30px;
+        text-align: center; /* Centra el texto */
+    }
+
+    .info-galeria {
+        align-items: center; /* Centra los botones y el contenido */
+    }
+
+    .pila-imagenes {
+        width: 280px; /* Hace las fotos un poquito más chicas para que quepan */
+        height: 280px;
+    }
+
+    h2 {
+        font-size: 2.2rem; /* Achica un poco el título */
+    }
+}

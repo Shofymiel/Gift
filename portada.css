@@ -1,0 +1,71 @@
+/* --- Fondo y Centrado --- */
+body {
+    margin: 0;
+    height: 100vh;
+    /* Un rosa pastel muy suavecito para el fondo */
+    background-color: #ffe4e8; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem; /* Espacio entre la foto, el título y el botón */
+}
+
+/* --- Estilos para Toro Inoue --- */
+.toro-img {
+    max-width: 250px; /* Tamaño ideal para que no robe toda la pantalla */
+    height: auto;
+    /* Esta animación hace que parezca que respira/suspira */
+    animation: suspirar 4s infinite ease-in-out; 
+}
+
+/* --- Animación de Suspiro --- */
+@keyframes suspirar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(15px); } /* Baja un poco */
+    100% { transform: translateY(0); }
+}
+
+/* --- Título Rosado --- */
+.pink-title {
+    color: #ff6b81; /* Un rosa más fuerte para que resalte */
+    font-size: 2.8rem;
+    font-weight: bold;
+    margin: 0;
+    text-shadow: 3px 3px 0px #ffd1d8; /* Sombra sólida estilo caricatura */
+    letter-spacing: 2px;
+}
+
+/* --- Botón Estilo Tarjeta Kawaii --- */
+.pink-card-button {
+    background-color: #ff8fa3; 
+    color: white;
+    border: 4px solid #ff4d6d; /* Borde rosa oscuro */
+    border-radius: 25px; /* Súper redondo */
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #ff4d6d; /* Sombra gruesa hacia abajo (estilo botón de videojuego) */
+    transition: all 0.1s;
+    margin-top: 20px;
+}
+
+/* --- Efecto al presionar el botón --- */
+.pink-card-button:hover {
+    background-color: #ff748c;
+}
+
+.pink-card-button:active {
+    /* Hace el efecto de que el botón se aplasta hacia abajo */
+    transform: translateY(8px);
+    box-shadow: 0 0 0 #ff4d6d;
+}

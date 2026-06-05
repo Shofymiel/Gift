@@ -1,0 +1,87 @@
+/* --- FONDO ROSITA --- */
+body {
+    background-color: #ffe4e8;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    box-sizing: border-box; /* Evita que se desborde en celulares */
+}
+
+/* --- LA CARTA (Cajita blanca) --- */
+.main-container {
+    background-color: white;
+    border: 4px solid #ff4d6d;
+    border-radius: 30px;
+    padding: 40px 30px;
+    max-width: 550px; /* Un buen ancho para leer una carta */
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 12px 0 #ff4d6d; /* Sombra estilo tarjeta gordita */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- IMAGEN DE TORO INOUE --- */
+.toro-img {
+    max-width: 180px;
+    height: auto;
+    margin-bottom: 15px;
+    /* Animación para que dé un saltito feliz */
+    animation: saltito 2s infinite ease-in-out;
+}
+
+@keyframes saltito {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); } /* Sube 12 pixeles y baja */
+}
+
+/* --- TÍTULO --- */
+.pink-title {
+    color: #ff6b81;
+    font-size: 2.5rem;
+    margin: 0 0 20px 0;
+    text-shadow: 2px 2px 0px #ffd1d8;
+    letter-spacing: 1px;
+}
+
+/* --- PÁRRAFOS DE LA CARTA --- */
+p {
+    color: #ff8fa3;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.6; /* Espacio entre las líneas para que se lea mejor */
+    margin: 0;
+    text-align: center;
+    padding: 0 15px; /* Un poco de respiro a los lados */
+}
+
+/* --- BOTÓN DE REGRESAR --- */
+.pink-card-button {
+    background-color: #ffb6c1;
+    color: white;
+    border: 3px solid #ff4d6d;
+    border-radius: 20px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #ff4d6d;
+    transition: all 0.1s;
+    margin-top: 35px; /* Lo separa del último párrafo */
+    width: fit-content;
+}
+
+.pink-card-button:hover {
+    background-color: #ff9ead;
+}
+
+.pink-card-button:active {
+    transform: translateY(6px); /* Efecto de aplastarse al hacer clic */
+    box-shadow: 0 0 0 #ff4d6d;
+}

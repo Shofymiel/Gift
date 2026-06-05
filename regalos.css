@@ -1,0 +1,101 @@
+/* --- FONDO Y CENTRADO --- */
+body {
+    background-color: #ffe4e8; /* Rosa pastel suavecito del fondo */
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    gap: 15px;
+}
+
+/* --- TÍTULO KAWAI --- */
+.titulo-principal {
+    color: #ff6b81; /* Rosa más fuerte */
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0px #ffd1d8; /* Sombra estilo caricatura */
+    letter-spacing: 1px;
+}
+
+/* --- CUADRÍCULA DE LAS TARJETAS --- */
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px; /* Separación entre los botones */
+    max-width: 600px;
+    width: 100%;
+}
+
+/* --- ESTILO DE LAS TARJETAS --- */
+.tarjeta-boton {
+    background-color: #ff8fa3; 
+    border: 4px solid #ff4d6d;
+    border-radius: 25px; /* Bordes bien redonditos */
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 / 1; /* Las hace cuadraditas perfectas */
+    box-shadow: 0 8px 0 #ff4d6d; /* Efecto de botón gordito */
+}
+
+/* Efecto al pasar el mouse por las tarjetas */
+.tarjeta-boton:hover {
+    background-color: #ff748c;
+    transform: translateY(-4px); /* Se levantan un poquito */
+    box-shadow: 0 12px 0 #ff4d6d;
+}
+
+/* Efecto al dar clic en las tarjetas (se aplastan) */
+.tarjeta-boton:active {
+    transform: translateY(4px); 
+    box-shadow: 0 4px 0 #ff4d6d;
+}
+
+/* --- IMÁGENES DENTRO DE LAS TARJETAS --- */
+.tarjeta-boton img {
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s;
+}
+
+/* Las imágenes hacen un pequeño zoom al pasar el mouse por la tarjeta */
+.tarjeta-boton:hover img {
+    transform: scale(1.1);
+}
+
+.carta-btn { max-width: 80%; }
+.flores-btn { max-width: 100%; }
+.pastel-btn { max-width: 100%; }
+.pekka-btn { max-width: 100%; }
+
+/* --- BOTÓN DE REGRESAR --- */
+.btn-regresar {
+    background-color: #ffb6c1; /* Un rosa más clarito para diferenciarlo */
+    color: white;
+    border: 3px solid #ff4d6d; 
+    border-radius: 20px; 
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #ff4d6d; 
+    transition: all 0.1s;
+    margin-top: 30px; /* Lo separa un poco de la cuadrícula */
+}
+
+.btn-regresar:hover {
+    background-color: #ff9ead;
+}
+
+.btn-regresar:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #ff4d6d;
+}

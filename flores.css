@@ -1,0 +1,110 @@
+/* --- FONDO ROSITA --- */
+body {
+    background-color: #ffe4e8;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden; /* Esto evita que la pantalla haga scroll cuando las flores caen */
+}
+
+/* --- TARJETA BLANCA (Estilo Pastel) --- */
+.pastel-container {
+    background-color: white;
+    border: 4px solid #ff4d6d;
+    border-radius: 30px;
+    padding: 30px;
+    text-align: center;
+    max-width: 500px; /* Un poco más ancha para que el video quepa bien */
+    width: 90%;
+    box-shadow: 0 12px 0 #ff4d6d; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 10; /* Asegura que la tarjeta esté POR ENCIMA de la lluvia */
+    position: relative;
+}
+
+/* --- TEXTOS --- */
+.pink-title {
+    color: #ff6b81;
+    font-size: 2rem;
+    margin: 0;
+    text-shadow: 2px 2px 0px #ffd1d8;
+}
+
+.cute-text {
+    color: #ff8fa3;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* --- ESTILOS DEL VIDEO --- */
+/* --- ESTILOS DEL VIDEO (Adaptado para YouTube) --- */
+.video-wrapper {
+    width: 100%;
+    border-radius: 15px; 
+    overflow: hidden; 
+    border: 4px solid #ffb6c1; 
+    background-color: #ffd1d8; 
+    /* Esto quita un pequeño espacio en blanco que los iframes suelen dejar abajo */
+    display: flex; 
+}
+
+.video-youtube {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Mantiene la proporción perfecta del video de YouTube */
+    border: none; /* Le quita el borde feo por defecto al iframe */
+}
+
+/* --- BOTÓN DE REGRESAR --- */
+.pink-card-button {
+    background-color: #ffb6c1;
+    color: white;
+    border: 3px solid #ff4d6d;
+    border-radius: 20px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #ff4d6d;
+    transition: all 0.1s;
+    margin-top: 10px;
+}
+
+.pink-card-button:hover { background-color: #ff9ead; }
+.pink-card-button:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #ff4d6d;
+}
+
+/* --- MAGIA DE LA LLUVIA DE FLORES --- */
+#lluvia-flores {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Súper importante: esto deja que los clics "atraviesen" las flores 
+       para que puedas darle play al video sin que una flor estorbe */
+    pointer-events: none; 
+    z-index: 1;
+}
+
+.flor {
+    position: absolute;
+    top: -50px;
+    font-size: 25px; /* Tamaño de los emojis */
+    animation: caer linear infinite; /* Animación infinita */
+}
+
+/* La animación que las hace caer desde arriba hasta abajo dando vueltas */
+@keyframes caer {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.3; }
+}

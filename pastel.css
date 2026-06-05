@@ -1,0 +1,76 @@
+/* --- FONDO (Igual de tierno que el de regalos) --- */
+body {
+    background-color: #ffe4e8;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- TARJETA DE SORPRESA --- */
+.pastel-container {
+    background-color: white;
+    border: 4px solid #ff4d6d;
+    border-radius: 30px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    /* La misma sombra gruesa para que combine con el resto de la página */
+    box-shadow: 0 12px 0 #ff4d6d; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- ANIMACIÓN DEL PASTEL --- */
+.milky-img {
+    max-width: 250px; /* Tamaño ideal para que no robe toda la pantalla */
+    height: auto;
+    /* Esta animación hace que parezca que respira/suspira */
+    animation: suspirar 4s infinite ease-in-out; 
+}
+
+
+/* --- TEXTOS --- */
+.pink-title {
+    color: #ff6b81;
+    font-size: 2rem;
+    margin: 0;
+    text-shadow: 2px 2px 0px #ffd1d8;
+}
+
+.cute-text {
+    color: #ff8fa3;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --- BOTÓN DE REGRESAR --- */
+.pink-card-button {
+    background-color: #ffb6c1;
+    color: white;
+    border: 3px solid #ff4d6d;
+    border-radius: 20px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #ff4d6d;
+    transition: all 0.1s;
+    margin-top: 15px;
+}
+
+.pink-card-button:hover {
+    background-color: #ff9ead;
+}
+
+.pink-card-button:active {
+    transform: translateY(6px); /* El botón se aplasta al presionarlo */
+    box-shadow: 0 0 0 #ff4d6d;
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Tierna</title>
+    <link rel="stylesheet" href="pekka.css">
+</head>
+
+<body>
+
+    <main class="galeria-contenedor">
+
+        <div class="pila-imagenes">
+            <img src="./imagenes/pekkaReptil.jpg" class="carta-img activa" style="--r: -5deg;">
+            <img src="./imagenes/MarthaPekkita.jpg" class="carta-img" style="--r: 8deg;">
+            <video class="carta-img" style="--r: -8deg;" controls>
+                <source src="./imagenes/videos/pekkaRegetonera.mp4" type="video/mp4">
+            </video>
+            <img src="./imagenes/pekka.jpg" class="carta-img"
+                style="--r: 4deg;">
+        </div>
+
+        <div class="info-galeria">
+
+            <div class="contador"><span id="num-actual">1</span> / <span id="num-total">4</span></div>
+
+            <div class="contenedor-textos">
+                <div class="texto-item activa">
+                    <h2>Reptiliana</h2>
+                    <em>Pekkita-chan en la adolescencia</em>
+                </div>
+                <div class="texto-item">
+                    <h2>Nieta perruna</h2>
+                    <em>Martha consintiendo a pekkita-chan</em>
+                </div>
+                <div class="texto-item">
+                    <h2>Reggaeton</h2>
+                    <em>La vez en que pekkita-chan bailo reggeton</em>
+                </div>
+                <div class="texto-item">
+                    <h2>Modo 3D activado</h2>
+                    <em>Pekkita-chan en forma 3D xd</em>
+                </div>
+            </div>
+
+            <div class="controles">
+                <button id="btn-prev">❮</button>
+                <button id="btn-next">❯</button>
+            </div>
+
+            <button class="btn-regresar" onclick="window.location.href='regalo.html'">Regresar</button>
+
+        </div>
+
+
+
+    </main>
+
+
+
+    <script src="pekka.js"></script>
+</body>
+
+</html>
